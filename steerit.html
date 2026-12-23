@@ -3,7 +3,6 @@
 <head>
 <meta charset="utf-8">
 <title>Pit Lane Academy: How an F1 car stays in control</title>
-<meta name="claude:search" content="An arcade-style interactive explainer of how a Formula 1 car stays controllable at high speed. Four levels cover wings and downforce, tires and grip, the steering wheel, and braking and cornering. Tap highlighted words for Duolingo-style definitions. Looks like a retro racing game. Starts with a small corner-braking game before the lessons.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
@@ -57,6 +56,13 @@ footer{text-align:center;color:var(--mut);font-size:14px}
 #gbrake{background:var(--red);color:#fff}
 #gstart{background:var(--yel);color:#000;font-size:10px}
 #gmsg{max-width:360px;margin:14px auto 0;min-height:3.4em}
+.setup{max-width:360px;margin:14px auto 4px;background:#05041a;border:3px dashed var(--cy);padding:12px}
+.setup .row{margin:0 0 10px}
+.setup .lbl{display:block;font-weight:800;margin-bottom:6px}
+.setup .hint{display:flex;justify-content:space-between;font-size:14px;color:var(--mut)}
+.setup .btns button{font-size:9px;padding:10px 8px}
+.sumry{margin:6px 0 0;font-size:15px;color:var(--mut)}
+#bd{display:block;width:100%;max-width:340px;margin:12px auto 0;background:#05041a;border:3px solid var(--mut)}
 @media(max-width:520px){.two{grid-template-columns:1fr}body{font-size:17px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -73,11 +79,35 @@ footer{text-align:center;color:var(--mut);font-size:14px}
 <section class="level">
 <span class="tag">Game</span>
 <h2>Corner challenge</h2>
-<p>Take one corner as fast as you can and stay on the track. Press the left or right half of the track to steer. Hold Brake to slow down. The car speeds up by itself. Clip the yellow <button class="w" data-k="apex">apex</button> dot for a clean lap.</p>
-<canvas id="gc" width="360" height="560" aria-label="Top-down view of a track with one right-hand corner"></canvas>
+<p>Drive one lap of the track as fast as you can and stay on it. Hold the left or right half of the screen to steer. Hold Brake to slow down. The car speeds up by itself. Hit the <button class="w" data-k="apex">apex</button>, the inside point of each corner, for a clean lap.</p>
+<div class="setup">
+<div class="row">
+<span class="lbl">Layout</span>
+<div class="btns" id="lay">
+<button data-l="right" aria-pressed="true">Right-hander</button>
+<button data-l="hairpin" aria-pressed="false">Hairpin</button>
+<button data-l="esses" aria-pressed="false">Esses</button>
+</div>
+</div>
+<div class="row">
+<label class="lbl" for="wing">Wing: <span id="wv" class="px">Balanced</span></label>
+<input id="wing" type="range" min="0" max="100" value="50" aria-label="Wing trim">
+<div class="hint"><span>Low drag</span><span>High downforce</span></div>
+</div>
+<div class="row">
+<span class="lbl">Tires</span>
+<div class="btns" id="comp">
+<button data-c="soft" aria-pressed="false">Soft</button>
+<button data-c="medium" aria-pressed="true">Medium</button>
+<button data-c="hard" aria-pressed="false">Hard</button>
+</div>
+</div>
+<p id="sumry" class="sumry"></p>
+</div>
+<canvas id="gc" width="360" height="560" aria-label="Top-down view of the selected track layout"></canvas>
 <div class="gctl"><button id="gbrake">Hold to brake</button><button id="gstart">Start</button></div>
-<p id="gmsg">Press Start, then brake before the corner.</p>
-<div class="tip"><b>What you are learning:</b> braking and turning share one pool of <button class="w" data-k="grip">grip</button>. Too much speed in the corner gives <button class="w" data-k="understeer">understeer</button> and the car runs wide. More speed also adds <button class="w" data-k="downforce">downforce</button>, which adds grip. Brake first, then ease off as you turn in. The game is simplified.</div>
+<p id="gmsg">Press Start, then brake before the first corner. Black marks show where the tires slid.</p>
+<div class="tip"><b>What you are learning:</b> braking and turning share one pool of <button class="w" data-k="grip">grip</button>. Too much speed in the corner gives <button class="w" data-k="understeer">understeer</button> and the car runs wide. More speed also adds <button class="w" data-k="downforce">downforce</button>, which adds grip. Brake first, then ease off as you turn in.</div>
 </section>
 
 <section class="level">
@@ -116,9 +146,12 @@ footer{text-align:center;color:var(--mut);font-size:14px}
 <h2>The wheel is a control panel</h2>
 <p>The steering wheel is small and packed with buttons and dials. The driver turns it only a little for most corners because the car reacts quickly. The driver also changes settings on the wheel while driving, such as <button class="w" data-k="brake bias">brake bias</button>, which sets how braking power is split between front and rear.</p>
 <p>The wheel is also how the driver feels the car. Small shakes and pulls in the wheel tell them what the front tires are doing.</p>
-<div class="two">
-<div class="card"><b>Understeer</b><br>The <button class="w" data-k="understeer">car turns less</button> than you asked. The front tires slide wide.</div>
-<div class="card"><b>Oversteer</b><br>The <button class="w" data-k="oversteer">rear swings out</button>. The back tires lose grip first.</div>
+<div class="toy">
+<label for="bias">Brake bias: <span id="biasv" class="px">55% front</span></label>
+<input id="bias" type="range" min="0" max="100" value="55">
+<canvas id="bd" width="340" height="220" aria-label="Top-down car diagram showing the corner path for the chosen brake bias"></canvas>
+<p id="bdt" style="margin:10px 0 0;font-size:16px;font-weight:800"></p>
+<p style="margin:8px 0 0;font-size:15px;color:var(--mut)">Too far forward and the car goes <button class="w" data-k="understeer">straight on</button>. Too far back and the <button class="w" data-k="oversteer">rear swings out</button>.</p>
 </div>
 </section>
 
@@ -140,11 +173,32 @@ footer{text-align:center;color:var(--mut);font-size:14px}
 </div>
 </section>
 
+<section class="level">
+<span class="tag">Level 5</span>
+<h2>Setup is a trade-off</h2>
+<p>Teams choose a <button class="w" data-k="setup">setup</button> for every track before the race. The big decision is how much wing to run. A slow, twisty track like Monaco rewards high <button class="w" data-k="downforce">downforce</button> in the corners. A track with long straights, such as Monza, gets low-<button class="w" data-k="drag">drag</button> wings so the car can pull top speed.</p>
+<div class="tip"><b>Try it:</b> set the wing to High downforce and run the Esses. Then set it to Low drag and run them again. Watch where the lap time and the slides change.</div>
+</section>
+
+<section class="level">
+<span class="tag">Level 6</span>
+<h2>Tires have a window</h2>
+<p>A tire only grips well inside a narrow <button class="w" data-k="temperature window">temperature window</button>. Cold tires feel slippery, especially on the first lap out of the pits. Overheated tires wear fast and lose grip, so drivers manage them lap by lap.</p>
+<p>This is why the same <button class="w" data-k="compound">compound</button> can feel great on one run and bad on the next. The tire is not the same at every moment, even if the car is.</p>
+</section>
+
+<section class="level">
+<span class="tag">Level 7</span>
+<h2>Every corner asks something different</h2>
+<p>A <button class="w" data-k="hairpin">hairpin</button> is taken slowly, so the car brakes hard and the engine works at low speed. A fast corner is taken at high speed, so <button class="w" data-k="downforce">downforce</button> and tire grip matter most. <button class="w" data-k="esses">Esses</button> ask for quick direction changes, so the car has to turn in and straighten out cleanly.</p>
+<div class="tip"><b>Try it:</b> run all three layouts with the same setup. Notice which one costs you the most time, and why.</div>
+</section>
+
 <section class="hero">
 <h1 style="font-size:clamp(16px,5vw,26px)">You finished!</h1>
 <p>Wings press the car down, tires hold the road, the driver shares grip between braking and turning, and everything is timed around the corner.</p>
 </section>
-<footer>Simplified for learning. Real cars and rules change by season and team.</footer>
+<footer>Numbers are game scale. Real F1 cars pull roughly 5 g or more through fast corners. Your lap is the proof.</footer>
 </main>
 
 <div class="sheet" id="sh" role="dialog" aria-live="polite"><div class="in"><h3 class="px" id="sw"></h3><p id="sm"></p><button id="ok">Got it</button></div></div>
@@ -168,7 +222,11 @@ var D={
 "carbon":"A very light, very strong material. F1 brake discs are made of a carbon material that handles huge heat.",
 "weight transfer":"The car's weight shifting around. Under braking, weight moves toward the front tires.",
 "trail braking":"Keeping some brake pressure on while starting to turn, then easing off slowly.",
-"apex":"The point in a corner closest to the inside edge. Drivers aim for it to get the smoothest, fastest line."
+"apex":"The point in a corner closest to the inside edge. Drivers aim for it to get the smoothest, fastest line.",
+"setup":"The set of car settings a team picks for a track, such as wing level, gearing and suspension.",
+"temperature window":"The narrow range of heat where a tire grips best. Too cold or too hot and it loses grip.",
+"hairpin":"A very tight corner that turns the car almost completely around, usually taken in low gear.",
+"esses":"A quick run of alternating left and right bends, one after another."
 };
 var seen={},btns=document.querySelectorAll('.w'),keys=Object.keys(D);
 document.getElementById('t').textContent=keys.length;
@@ -194,45 +252,217 @@ document.getElementById('gt').style.width=v+'%';document.getElementById('gr').st
 var sb=document.querySelectorAll('#steps button');
 sb.forEach(function(b){b.onclick=function(){sb.forEach(function(x){x.setAttribute('aria-pressed','false')});
 b.setAttribute('aria-pressed','true');document.getElementById('sd').textContent=b.dataset.s}});
+
+/* ---------- shared car drawing ---------- */
+function drawCarShape(ctx,x,y,h,ghost,scale){
+  ctx.save();ctx.translate(x,y);ctx.rotate(h);ctx.scale(scale||1,scale||1);ctx.globalAlpha=ghost?0.35:1;
+  ctx.fillStyle='#000';ctx.fillRect(-9,-10,4,7);ctx.fillRect(5,-10,4,7);ctx.fillRect(-9,6,4,7);ctx.fillRect(5,6,4,7);
+  ctx.fillStyle=ghost?'#37e6ff':'#ff3b4e';ctx.fillRect(-4,-12,8,24);
+  ctx.fillStyle=ghost?'#37e6ff':'#ffd23f';ctx.fillRect(-8,-15,16,3);ctx.fillRect(-7,11,14,3);
+  ctx.restore();
+}
+
+/* ---------- brake bias diagram (Level 3) ---------- */
+(function(){
+  var bias=document.getElementById('bias'),bv=document.getElementById('biasv'),bdt=document.getElementById('bdt');
+  var bc=document.getElementById('bd'),bx=bc.getContext('2d');
+  function clamp01(x){return Math.max(0,Math.min(1,x))}
+  function arrow(x0,y0,x1,y1,col){
+    bx.strokeStyle=col;bx.fillStyle=col;bx.lineWidth=4;
+    bx.beginPath();bx.moveTo(x0,y0);bx.lineTo(x1,y1);bx.stroke();
+    var a=Math.atan2(y1-y0,x1-x0);bx.beginPath();bx.moveTo(x1,y1);
+    bx.lineTo(x1-12*Math.cos(a-0.4),y1-12*Math.sin(a-0.4));bx.lineTo(x1-12*Math.cos(a+0.4),y1-12*Math.sin(a+0.4));bx.closePath();bx.fill();
+  }
+  function draw(){
+    var v=+bias.value,front=clamp01((v-50)/35),rear=clamp01((50-v)/35);
+    bv.textContent=v+'% front';
+    bx.fillStyle='#05041a';bx.fillRect(0,0,340,220);
+    var sx=110,sy=170,r=90;
+    bx.setLineDash([6,6]);bx.strokeStyle='#37e6ff';bx.lineWidth=3;
+    bx.beginPath();bx.arc(sx+r,sy,r,Math.PI,1.5*Math.PI);bx.stroke();bx.setLineDash([]);
+    var ra=r*(1+0.9*front-0.5*rear);
+    bx.strokeStyle=front>rear?'#ffd23f':'#ff3b4e';bx.lineWidth=5;
+    bx.beginPath();bx.arc(sx+ra,sy,ra,Math.PI,1.5*Math.PI);bx.stroke();
+    drawCarShape(bx,sx,sy,rear*0.6,false,1.3);
+    if(front>0.3)arrow(sx,sy-40,sx,sy-120,'#ffd23f');
+    if(rear>0.3)arrow(sx-8,sy+14,sx-58,sy+30,'#ff3b4e');
+    bx.fillStyle='#fff';bx.font='bold 11px Nunito,sans-serif';
+    bx.fillText('corner entry',sx-24,sy+52);
+    var msg,col;
+    if(front>0.3){msg='Front locks: the car runs wide and goes straight on.';col='#ffd23f'}
+    else if(rear>0.3){msg='Rear locks: the tail swings out and the nose turns in too much.';col='#ff3b4e'}
+    else{msg='Balanced: the car holds the line through the corner.';col='#5dff8a'}
+    bdt.textContent=msg;bdt.style.color=col;
+  }
+  bias.oninput=draw;draw();
+})();
+
+/* ---------- corner challenge ---------- */
 (function(){
 var cv=document.getElementById('gc'),cx=cv.getContext('2d'),W=360,H=560;
-var C={x:210,y:230},R=100,HW=36,SX=110,EX=340,EY=130;
-var car,state='ready',ptr={},brk=0,key={l:0,r:0,b:0},best=null,last=0;
+var HW=36;                     // half track width
+var L=40,DMAX=0.6,DRATE=3;     // wheelbase, max steer angle (rad), steering rate (rad/s)
+var COMP={soft:{mu:190,acc:150},medium:{mu:170,acc:140},hard:{mu:150,acc:130}};
+var GUNIT=35;                  // px/s^2 per "g" (display only)
+var setup={wing:0.5,comp:'medium',layout:'right'};
+var par=null,car=null,TR=null,state='ready',ptr={},brk=0,key={l:0,r:0,b:0},best=null,last=0,marks=[],ghostI=0,grades=null;
 var btn=document.getElementById('gstart'),msg=document.getElementById('gmsg');
-function dist(px,py){var d=1e9,dx=px-C.x,dy=py-C.y;
-if(py>=C.y)d=Math.abs(px-SX);
-if(dx<=0&&dy<=0)d=Math.min(d,Math.abs(Math.sqrt(dx*dx+dy*dy)-R));
-if(px>=C.x)d=Math.min(d,Math.abs(py-EY));return d}
-function reset(){car={x:SX,y:540,h:0,v:0,t:0,minDc:999,slid:0,off:0,use:0,flash:0}}
+var wingEl=document.getElementById('wing'),wv=document.getElementById('wv'),sumry=document.getElementById('sumry');
+var compBtns=document.querySelectorAll('#comp button'),layBtns=document.querySelectorAll('#lay button');
+var GCOL={g:'#5dff8a',y:'#ffd23f',r:'#ff3b4e'};
+var GWORD={g:'clean',y:'loose',r:'lost'};
+var GX=300,GY=488,GR=34;
+
+/* ---------- track layouts: a list of straights and arcs, built into a centre line ---------- */
+// line: len px. arc: radius r, angle ang (rad), turn +1 = right, -1 = left. Heading 0 = up the screen.
+var LAYOUTS={
+  right:{name:'Right-hander',x:110,y:540,segs:[
+    {type:'line',len:310},{type:'arc',r:100,ang:Math.PI/2,turn:1},{type:'line',len:130}]},
+  hairpin:{name:'Hairpin',x:110,y:540,segs:[
+    {type:'line',len:260},{type:'arc',r:70,ang:Math.PI,turn:1},{type:'line',len:120}]},
+  esses:{name:'Esses',x:110,y:540,segs:[
+    {type:'line',len:300},{type:'arc',r:65,ang:Math.PI/2,turn:1},{type:'line',len:45},
+    {type:'arc',r:65,ang:Math.PI/2,turn:-1},{type:'line',len:90}]}
+};
+function buildTrack(key){
+  var spec=LAYOUTS[key],pts=[],corners=[],x=spec.x,y=spec.y,h=0,s=0,ds=2;
+  spec.segs.forEach(function(sg){
+    if(sg.type==='line'){
+      var n=Math.max(1,Math.round(sg.len/ds));
+      for(var i=0;i<n;i++){pts.push({x:x,y:y,h:h,s:s});x+=Math.sin(h)*ds;y-=Math.cos(h)*ds;s+=ds}
+    } else {
+      var len=sg.r*sg.ang,m=Math.max(1,Math.round(len/ds)),s0=s,dh=sg.turn*sg.ang/m;
+      for(var j=0;j<m;j++){pts.push({x:x,y:y,h:h,s:s});h+=dh;x+=Math.sin(h)*ds;y-=Math.cos(h)*ds;s+=ds}
+      corners.push({s0:s0,s1:s,r:sg.r});
+    }
+  });
+  pts.push({x:x,y:y,h:h,s:s});
+  return {pts:pts,corners:corners,end:s,name:spec.name};
+}
+
+/* ---------- setup: wing, tires, layout feed the physics ---------- */
+function mkPar(){var k=COMP[setup.comp],w=setup.wing;
+  return {mu:k.mu,acc:k.acc,wing:w,dfK:0.005*w,vmax:300-80*w}}
+function gripAt(v){return par.mu+par.dfK*v*v}
+function kmh(v){return Math.round(v*1.25)}
+function wingName(w){return w<0.34?'Low drag':(w>0.66?'High downforce':'Balanced')}
+function updateSetup(){
+  var p=mkPar(),g=p.mu+p.dfK*200*200;
+  wv.textContent=wingName(setup.wing);
+  sumry.textContent=LAYOUTS[setup.layout].name+'. Top speed '+kmh(p.vmax)+' km/h. Grip at 250 km/h: '+Math.round(g)+'. Applies on Start.';
+}
+wingEl.oninput=function(){setup.wing=+wingEl.value/100;updateSetup()};
+compBtns.forEach(function(b){b.addEventListener('click',function(){
+  setup.comp=b.dataset.c;
+  compBtns.forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
+  updateSetup();
+})});
+layBtns.forEach(function(b){b.addEventListener('click',function(){
+  setup.layout=b.dataset.l;
+  layBtns.forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
+  TR=buildTrack(setup.layout);
+  updateSetup();
+  if(state!=='run')draw();
+})});
+TR=buildTrack(setup.layout);
+updateSetup();
+
+/* ---------- car state ---------- */
+function nearest(x,y,idx){
+  var best=1e9,bi=idx,P=TR.pts,a=Math.max(0,idx-20),b=Math.min(P.length-1,idx+200);
+  for(var i=a;i<=b;i++){var dd=Math.hypot(P[i].x-x,P[i].y-y);if(dd<best){best=dd;bi=i}}
+  return {d:best,i:bi};
+}
+function reset(){
+  par=mkPar();
+  car={x:TR.pts[0].x,y:TR.pts[0].y,h:0,v:0,t:0,delta:0,idx:0,prog:0,slid:0,off:0,flash:0,trail:null,
+    G:par.mu,lat:0,ab:0,use:0,peakG:0,samples:[],lastT:-1,
+    cs:TR.corners.map(function(){return {entered:false,entryV:0,lim:1,slid:0,off:0}})};
+}
 function steer(){var s=key.r-key.l;for(var k in ptr)s+=ptr[k];return Math.max(-1,Math.min(1,s))}
-function update(dt){var c=car,G=70+0.0025*c.v*c.v;
-var b=(brk||key.b)?1:0,ab=b?0.7*G:0;
-var lat=Math.sqrt(Math.max(0,G*G-ab*ab));
-var w=steer()*1.5,need=Math.abs(w)*c.v,slide=false;
-if(need>lat){w=(w<0?-1:1)*lat/Math.max(c.v,1);slide=true}
-var dx=c.x-C.x,dy=c.y-C.y,inArc=dx<=0&&dy<=0;
-var off=dist(c.x,c.y)>HW;
-if(b){c.v=Math.max(0,c.v-ab*dt)}else if(!off){c.v=Math.min(240,c.v+70*dt)}
-if(off){c.v=Math.max(20,c.v*(1-1.8*dt));c.off+=dt}
-c.h+=w*dt;c.x+=Math.sin(c.h)*c.v*dt;c.y-=Math.cos(c.h)*c.v*dt;
-c.use=Math.min(1,Math.sqrt(ab*ab+Math.pow(Math.abs(w)*c.v,2))/G);
-if(slide&&inArc){c.slid+=dt;c.flash=0.4}else if(c.flash>0)c.flash-=dt;
-if(inArc){c.minDc=Math.min(c.minDc,Math.sqrt(dx*dx+dy*dy))}
-c.t+=dt;
-if(c.x>=EX&&Math.abs(c.y-EY)<HW+12){finish()}
-else if(c.x<-20||c.x>W+20||c.y<-20||c.y>H+40){finish(true)}}
-function finish(out){state='done';var c=car,t=c.t.toFixed(2),txt;
-if(out){txt='You left the map. Brake earlier and steer through the corner.'}
-else{var apex=c.minDc>=58&&c.minDc<=80;
-if(best===null||c.t<best)best=c.t;
-txt='Lap time '+t+' s. Best '+best.toFixed(2)+' s. '+(apex?'Apex clipped. ':'Apex missed. ');
-if(c.slid>0.15)txt+='You slid wide: too much speed for the grip. Brake earlier.';
-else if(c.off>0.1)txt+='You left the track for '+c.off.toFixed(1)+' s, which slows the car a lot.';
-else if(!apex)txt+='Aim near the inside edge in the middle of the corner.';
-else txt+='Clean lap! Try for a faster time.'}
-msg.textContent=txt;btn.textContent='Retry'}
-function go(){reset();state='run';last=performance.now();msg.textContent='Go! Brake before the corner.'}
+
+function update(dt){
+  var c=car,G=gripAt(c.v);
+  var b=(brk||key.b)?1:0,ab=b?0.7*G:0;
+  var glat=Math.sqrt(Math.max(0,G*G-ab*ab));
+  var target=steer()*DMAX,dd=target-c.delta;
+  c.delta+=Math.max(-DRATE*dt,Math.min(DRATE*dt,dd));
+  var latA=c.v*c.v*Math.tan(c.delta)/L,slide=false;
+  if(Math.abs(latA)>glat){latA=(latA<0?-1:1)*glat;slide=true}
+  var w=c.v>1?latA/c.v:0;
+  var nb=nearest(c.x,c.y,c.idx);c.idx=nb.i;
+  var off=nb.d>HW;
+  var prog=TR.pts[c.idx].s;
+  // corner bookkeeping
+  var inCorner=false,peakHere=0;
+  TR.corners.forEach(function(k,i){
+    var cs=c.cs[i];
+    if(!cs.entered&&prog>=k.s0){cs.entered=true;cs.entryV=c.v;cs.lim=Math.sqrt(G*k.r*1.2)}
+    if(cs.entered&&prog>=k.s0&&prog<=k.s1){inCorner=true;if(slide)cs.slid+=dt}
+    if(cs.entered&&prog>=k.s0&&prog<=k.s1+60&&off)cs.off+=dt;
+  });
+  if(inCorner)peakHere=Math.abs(latA)/GUNIT;
+
+  if(b){c.v=Math.max(0,c.v-ab*dt)}
+  else if(!off){c.v=Math.min(par.vmax,c.v+par.acc*(1.15-0.3*par.wing)*dt)}
+  if(off){c.v=Math.max(20,c.v*(1-1.8*dt));c.off+=dt}
+  c.h+=w*dt;c.x+=Math.sin(c.h)*c.v*dt;c.y-=Math.cos(c.h)*c.v*dt;
+  c.prog=prog;
+  c.G=G;c.lat=latA;c.ab=ab;c.use=Math.min(1,Math.sqrt(ab*ab+latA*latA)/G);
+  if(peakHere>c.peakG)c.peakG=peakHere;
+
+  // skid marks: persistent black trail wherever the tires slide
+  if(slide){
+    if(!c.trail){c.trail=[];marks.push(c.trail)}
+    c.trail.push([c.x,c.y]);
+    if(inCorner){c.slid+=dt;c.flash=0.4}
+  } else {
+    c.trail=null;
+    if(c.flash>0)c.flash-=dt;
+  }
+  c.t+=dt;
+  if(c.t-c.lastT>=0.05){c.samples.push({s:prog,t:c.t,x:c.x,y:c.y,h:c.h});c.lastT=c.t}
+  if(c.idx>=TR.pts.length-3){finish()}
+  else if(c.x<-20||c.x>W+20||c.y<-20||c.y>H+40){finish(true)}
+}
+
+function ghostAt(s){
+  if(!best)return null;
+  var sm=best.samples;
+  while(ghostI<sm.length-1&&sm[ghostI].s<s)ghostI++;
+  return sm[ghostI];
+}
+
+function finish(out){
+  state='done';
+  var c=car;
+  btn.textContent='Retry';
+  if(out){msg.textContent='You left the map. Brake earlier and steer through the corner.';return}
+  grades=c.cs.map(function(cs){
+    var entry=cs.entryV<=cs.lim?'g':(cs.entryV<=1.2*cs.lim?'y':'r');
+    var turn=(cs.slid>0.15||cs.off>0.1)?'r':(cs.slid>0.02?'y':'g');
+    var worst=(entry==='r'||turn==='r')?'r':((entry==='y'||turn==='y')?'y':'g');
+    var why=cs.off>0.1?'You left the track.':(cs.slid>0.15?'You slid wide. Too much speed for the grip.':(entry==='r'?'You arrived too fast. Brake earlier.':''));
+    return {g:worst,why:why};
+  });
+  var prev=best?best.t:null;
+  if(best===null||c.t<best.t)best={t:c.t,samples:c.samples.concat([{s:c.prog,t:c.t,x:c.x,y:c.y,h:c.h}])};
+  var txt='Lap '+c.t.toFixed(2)+' s. Peak '+c.peakG.toFixed(1)+' g. ';
+  if(prev===null)txt+='First lap banked. ';
+  else if(c.t<prev)txt+='New best, '+(prev-c.t).toFixed(2)+' s faster. ';
+  else txt+='Best '+prev.toFixed(2)+' s, you were '+(c.t-prev).toFixed(2)+' s back. ';
+  txt+=grades.map(function(gr,i){return 'Corner '+(i+1)+': '+GWORD[gr.g]}).join(' · ')+'.';
+  var failed=grades.filter(function(gr){return gr.g==='r'&&gr.why})[0];
+  if(failed)txt+=' '+failed.why;
+  msg.textContent=txt;
+}
+
+function go(){
+  reset();state='run';ghostI=0;marks=[];grades=null;last=performance.now();
+  msg.textContent='Go! Brake before the first corner.';
+}
 btn.onclick=go;
+
 cv.addEventListener('pointerdown',function(e){var r=cv.getBoundingClientRect();ptr[e.pointerId]=(e.clientX-r.left<r.width/2)?-1:1;e.preventDefault()});
 ['pointerup','pointercancel','pointerleave'].forEach(function(n){cv.addEventListener(n,function(e){delete ptr[e.pointerId]})});
 var bb=document.getElementById('gbrake');
@@ -240,22 +470,101 @@ bb.addEventListener('pointerdown',function(e){brk=1;e.preventDefault()});
 ['pointerup','pointercancel','pointerleave'].forEach(function(n){bb.addEventListener(n,function(){brk=0})});
 function kk(e,v){var k=e.key;if(k==='ArrowLeft')key.l=v;else if(k==='ArrowRight')key.r=v;else if(k===' '||k==='ArrowDown')key.b=v;else return;if(state==='run')e.preventDefault()}
 document.addEventListener('keydown',function(e){kk(e,1)});document.addEventListener('keyup',function(e){kk(e,0)});
-function track(){cx.beginPath();cx.moveTo(SX,H);cx.lineTo(SX,C.y);cx.arc(C.x,C.y,R,Math.PI,1.5*Math.PI);cx.lineTo(W,EY)}
-function bar(y,label,f,col){cx.fillStyle='#fff';cx.font='bold 12px Nunito,sans-serif';cx.fillText(label,10,y);cx.fillStyle='#000';cx.fillRect(70,y-11,100,12);cx.fillStyle=col;cx.fillRect(70,y-11,100*f,12)}
-function draw(){cx.fillStyle='#14502e';cx.fillRect(0,0,W,H);
-cx.lineJoin='round';cx.lineWidth=HW*2+8;cx.strokeStyle='#eee';track();cx.stroke();
-cx.lineWidth=HW*2;cx.strokeStyle='#3a3580';track();cx.stroke();
-cx.lineWidth=2;cx.strokeStyle='#6a64c0';cx.setLineDash([10,12]);track();cx.stroke();cx.setLineDash([]);
-for(var i=0;i<12;i++){cx.fillStyle=i%2?'#000':'#fff';cx.fillRect(EX,EY-HW+i*6,6,6)}
-cx.fillStyle='#fff';cx.fillRect(SX-HW,520,HW*2,3);
-var a=1.25*Math.PI,ar=70;cx.fillStyle='#ffd23f';cx.beginPath();cx.arc(C.x+ar*Math.cos(a),C.y+ar*Math.sin(a),7,0,7);cx.fill();
-var c=car;cx.save();cx.translate(c.x,c.y);cx.rotate(c.h);
-cx.fillStyle='#000';cx.fillRect(-9,-10,4,7);cx.fillRect(5,-10,4,7);cx.fillRect(-9,6,4,7);cx.fillRect(5,6,4,7);
-cx.fillStyle='#ff3b4e';cx.fillRect(-4,-12,8,24);
-cx.fillStyle='#ffd23f';cx.fillRect(-8,-15,16,3);cx.fillRect(-7,11,14,3);cx.restore();
-bar(20,'Speed',c.v/240,'#37e6ff');bar(40,'Grip used',c.use,c.use>0.97?'#ff3b4e':'#5dff8a');
-if(c.flash>0){cx.fillStyle='#ff3b4e';cx.font='bold 20px Nunito,sans-serif';cx.textAlign='center';cx.fillText('Sliding wide!',W/2,300);cx.textAlign='left'}}
-function loop(now){if(state==='run'){update(Math.min(0.033,(now-last)/1000));last=now}draw();requestAnimationFrame(loop)}
+
+/* ---------- drawing ---------- */
+function bar(y,label,f,col){cx.fillStyle='#fff';cx.font='bold 12px Nunito,sans-serif';cx.fillText(label,10,y);cx.fillStyle='#000';cx.fillRect(70,y-11,100,12);cx.fillStyle=col;cx.fillRect(70,y-11,100*Math.max(0,Math.min(1,f)),12)}
+function strokeTrack(lw,col,dash){
+  cx.beginPath();TR.pts.forEach(function(p,i){i?cx.lineTo(p.x,p.y):cx.moveTo(p.x,p.y)});
+  cx.lineWidth=lw;cx.strokeStyle=col;cx.setLineDash(dash||[]);cx.stroke();cx.setLineDash([]);
+}
+function pointAt(s){
+  var P=TR.pts,lo=0,hi=P.length-1;
+  while(lo<hi){var m=(lo+hi)>>1;if(P[m].s<s)lo=m+1;else hi=m}
+  return P[lo];
+}
+function drawBoard(p,label){
+  // brake board on the right-hand verge: right normal = (cos h, sin h)
+  var bx2=p.x+Math.cos(p.h)*(HW+16),by2=p.y+Math.sin(p.h)*(HW+16);
+  cx.fillStyle='#fff';cx.fillRect(bx2-9,by2-9,18,18);
+  cx.fillStyle='#000';cx.font='bold 11px Nunito,sans-serif';cx.textAlign='center';cx.fillText(label,bx2,by2+4);cx.textAlign='left';
+}
+function drawGrip(c){
+  cx.save();
+  cx.fillStyle='rgba(0,0,0,0.55)';cx.beginPath();cx.arc(GX,GY,GR+12,0,7);cx.fill();
+  cx.strokeStyle='#fff';cx.lineWidth=2;cx.beginPath();cx.arc(GX,GY,GR,0,7);cx.stroke();
+  cx.strokeStyle='rgba(255,255,255,0.35)';cx.setLineDash([4,4]);cx.beginPath();cx.arc(GX,GY,GR/2,0,7);cx.stroke();cx.setLineDash([]);
+  cx.strokeStyle='rgba(255,255,255,0.2)';cx.beginPath();cx.moveTo(GX-GR,GY);cx.lineTo(GX+GR,GY);cx.moveTo(GX,GY-GR);cx.lineTo(GX,GY+GR);cx.stroke();
+  var px=GX,py=GY,on=false;
+  if(c&&c.G>0){px=GX+(c.lat/c.G)*GR;py=GY+(c.ab/c.G)*GR;on=c.use>0.97}
+  cx.fillStyle=on?'#ff3b4e':'#5dff8a';cx.beginPath();cx.arc(px,py,6,0,7);cx.fill();
+  cx.fillStyle='#fff';cx.font='bold 11px Nunito,sans-serif';cx.textAlign='center';cx.fillText('GRIP',GX,GY+GR+22);
+  cx.restore();
+}
+function draw(){
+  cx.textAlign='left';cx.lineJoin='round';cx.lineCap='round';
+  cx.fillStyle='#14502e';cx.fillRect(0,0,W,H);
+  // grass stripes
+  for(var g=0;g<H;g+=40){cx.fillStyle=(g/40)%2?'rgba(0,0,0,0.06)':'rgba(255,255,255,0.03)';cx.fillRect(0,g,W,40)}
+  // kerbs (red/white), tarmac, centre line
+  strokeTrack(2*HW+14,'#f4f1ff');
+  strokeTrack(2*HW+14,'#ff3b4e',[8,8]);
+  strokeTrack(2*HW,'#3a3580');
+  strokeTrack(2,'#6a64c0',[10,12]);
+
+  // brake boards 100 and 50 m out from each corner
+  TR.corners.forEach(function(k){
+    drawBoard(pointAt(k.s0-100),'1');
+    drawBoard(pointAt(k.s0-50),'2');
+  });
+
+  // start line and finish
+  var s0=TR.pts[0],sh=TR.pts[0];
+  cx.save();cx.translate(s0.x,s0.y);cx.rotate(s0.h);cx.fillStyle='#fff';cx.fillRect(-HW,-2,HW*2,4);cx.restore();
+  var fe=TR.pts[TR.pts.length-1];
+  cx.save();cx.translate(fe.x,fe.y);cx.rotate(fe.h);
+  for(var i=0;i<12;i++){cx.fillStyle=i%2?'#000':'#fff';cx.fillRect(-HW+i*6,-3,6,6)}
+  cx.restore();
+
+  // corner grades after a finished lap
+  if(grades){
+    TR.corners.forEach(function(k,i){
+      var p=pointAt((k.s0+k.s1)/2);
+      cx.fillStyle=GCOL[grades[i].g];cx.font='bold 12px Nunito,sans-serif';cx.textAlign='center';
+      cx.fillText(GWORD[grades[i].g],p.x-Math.cos(p.h)*(HW+22),p.y-Math.sin(p.h)*(HW+22)+4);
+      cx.textAlign='left';
+    });
+  }
+
+  // skid marks
+  marks.forEach(function(m){
+    if(m.length<2)return;
+    cx.strokeStyle='rgba(8,8,12,0.8)';cx.lineWidth=5;cx.beginPath();
+    m.forEach(function(p,i){i?cx.lineTo(p[0],p[1]):cx.moveTo(p[0],p[1])});cx.stroke();
+  });
+
+  var g2=(state==='run'&&best)?ghostAt(car.prog):null;
+  if(g2)drawCarShape(cx,g2.x,g2.y,g2.h,true,1);
+  drawCarShape(cx,car.x,car.y,car.h,false,1);
+
+  var c=car;
+  bar(20,'Speed',c.v/par.vmax,'#37e6ff');
+  bar(40,'Grip used',c.use,c.use>0.97?'#ff3b4e':'#5dff8a');
+  cx.fillStyle='#fff';cx.font='bold 12px Nunito,sans-serif';cx.fillText(kmh(c.v)+' km/h',178,20);
+  cx.fillText(Math.abs(c.lat/GUNIT).toFixed(1)+' g now',178,40);
+  if(g2){
+    var d=c.t-g2.t;
+    cx.fillStyle=d>0?'#ff3b4e':'#5dff8a';cx.font='bold 14px Nunito,sans-serif';cx.textAlign='right';
+    cx.fillText((d>=0?'+':'')+d.toFixed(2)+' s vs best',W-10,70);cx.textAlign='left';
+  }
+  drawGrip(c);
+  if(c.flash>0){cx.fillStyle='#ff3b4e';cx.font='bold 20px Nunito,sans-serif';cx.textAlign='center';cx.fillText('Sliding wide!',W/2,300);cx.textAlign='left'}
+}
+
+function loop(now){
+  if(state==='run'){update(Math.min(0.033,(now-last)/1000));last=now}
+  draw();
+  requestAnimationFrame(loop);
+}
 reset();requestAnimationFrame(loop);
 })();
 </script>
