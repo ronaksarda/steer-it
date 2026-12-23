@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pit Lane Academy: How an F1 car stays in control</title>
+<meta name="claude:search" content="An arcade-style interactive explainer of how a Formula 1 car stays controllable at high speed. Four levels cover wings and downforce, tires and grip, the steering wheel, and braking and cornering. Tap highlighted words for Duolingo-style definitions. Looks like a retro racing game. Starts with a small corner-braking game before the lessons.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d0b2a;--panel:#1a1650;--ink:#f4f1ff;--mut:#b7b0e8;--red:#ff3b4e;--yel:#ffd23f;--cy:#37e6ff;--grn:#5dff8a;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px);color-scheme:dark}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Nunito',system-ui,sans-serif;font-size:18px;line-height:1.6;
+background-image:linear-gradient(45deg,#13103a 25%,transparent 25%,transparent 75%,#13103a 75%),linear-gradient(45deg,#13103a 25%,transparent 25%,transparent 75%,#13103a 75%);background-size:48px 48px;background-position:0 0,24px 24px}
+h1,h2,.px{font-family:'Press Start 2P',ui-monospace,monospace;line-height:1.5}
+main{max-width:720px;margin:0 auto;padding:20px 16px 120px}
+.hud{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:#05041a;border-bottom:4px solid var(--red);padding:10px 16px;display:flex;gap:12px;align-items:center;justify-content:space-between}
+.hud .px{font-size:10px;color:var(--yel)}
+.bar{flex:1;height:14px;background:#26206b;border:2px solid var(--ink);max-width:260px}
+.bar i{display:block;height:100%;width:0;background:var(--grn);transition:width .3s}
+.hero{text-align:center;padding:28px 0 8px}
+h1{font-size:clamp(20px,6vw,34px);color:var(--yel);text-shadow:4px 4px 0 var(--red);margin:0 0 16px}
+.hero p{color:var(--mut);max-width:34em;margin:0 auto 16px}
+.flag{height:24px;margin:16px 0;background:repeating-conic-gradient(var(--ink) 0 25%,#000 0 50%) 0 0/24px 24px;border:3px solid var(--ink)}
+.level{background:var(--panel);border:4px solid var(--ink);box-shadow:8px 8px 0 #000;padding:20px;margin:28px 0}
+.level h2{font-size:clamp(13px,3.6vw,18px);color:var(--cy);margin:0 0 6px}
+.tag{display:inline-block;background:var(--red);color:#fff;font-family:'Press Start 2P',monospace;font-size:10px;padding:6px 8px;margin-bottom:12px}
+.level p{margin:0 0 14px}
+.w{all:unset;cursor:pointer;color:var(--yel);font-weight:800;border-bottom:3px dotted var(--yel);padding:0 1px}
+.w:hover,.w:focus-visible{background:var(--yel);color:#000}
+.w.done{color:var(--grn);border-color:var(--grn)}
+.w.done:hover,.w.done:focus-visible{background:var(--grn);color:#000}
+.tip{background:#0d0b2a;border-left:6px solid var(--grn);padding:10px 14px;margin:14px 0}
+.toy{background:#05041a;border:3px dashed var(--cy);padding:16px;margin-top:18px}
+.toy label{display:block;font-weight:800;margin-bottom:8px}
+input[type=range]{width:100%;height:36px;accent-color:var(--red)}
+.meter{height:26px;background:#26206b;border:3px solid var(--ink);margin:10px 0}
+.meter i{display:block;height:100%;background:linear-gradient(90deg,var(--cy),var(--yel),var(--red));width:0;transition:width .15s}
+.read{font-family:'Press Start 2P',monospace;font-size:11px;color:var(--yel);line-height:1.8}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{background:#0d0b2a;border:3px solid var(--mut);padding:12px}
+.card b{color:var(--cy)}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+.btns button{font-family:'Press Start 2P',monospace;font-size:10px;background:var(--yel);color:#000;border:3px solid #000;box-shadow:4px 4px 0 var(--red);padding:12px;cursor:pointer}
+.btns button[aria-pressed=true]{background:var(--cy)}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:10;transform:translateY(110%);transition:transform .2s;background:var(--ink);color:#12103a;border-top:6px solid var(--red);padding:18px 18px calc(18px + env(safe-area-inset-bottom,0px))}
+.sheet.open{transform:none}
+.sheet .in{max-width:720px;margin:0 auto}
+.sheet .px{font-size:14px;color:var(--red);margin:0 0 8px}
+.sheet p{margin:0 0 14px;font-weight:700}
+.sheet button{font-family:'Press Start 2P',monospace;font-size:11px;background:var(--grn);color:#000;border:3px solid #000;box-shadow:4px 4px 0 #000;padding:12px 16px;cursor:pointer}
+footer{text-align:center;color:var(--mut);font-size:14px}
+#gc{display:block;width:100%;max-width:360px;aspect-ratio:360/560;margin:12px auto;border:4px solid var(--ink);touch-action:none;background:#14502e;cursor:pointer}
+.gctl{max-width:360px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr;gap:10px}
+.gctl button{font-family:'Press Start 2P',monospace;font-size:12px;border:3px solid #000;box-shadow:4px 4px 0 #000;padding:20px 8px;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none}
+#gbrake{background:var(--red);color:#fff}
+#gstart{background:var(--yel);color:#000;font-size:10px}
+#gmsg{max-width:360px;margin:14px auto 0;min-height:3.4em}
+@media(max-width:520px){.two{grid-template-columns:1fr}body{font-size:17px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="hud"><span class="px">Words <span id="n">0</span>/<span id="t">0</span></span><div class="bar"><i id="f"></i></div></div>
+<main>
+<section class="hero">
+<h1>Pit Lane Academy</h1>
+<p>An F1 car goes over 300 km/h and still turns, brakes and stays on the road. Here is how. Tap any <button class="w" data-k="highlighted">highlighted</button> word to see what it means.</p>
+<div class="flag" aria-hidden="true"></div>
+</section>
+
+<section class="level">
+<span class="tag">Game</span>
+<h2>Corner challenge</h2>
+<p>Take one corner as fast as you can and stay on the track. Press the left or right half of the track to steer. Hold Brake to slow down. The car speeds up by itself. Clip the yellow <button class="w" data-k="apex">apex</button> dot for a clean lap.</p>
+<canvas id="gc" width="360" height="560" aria-label="Top-down view of a track with one right-hand corner"></canvas>
+<div class="gctl"><button id="gbrake">Hold to brake</button><button id="gstart">Start</button></div>
+<p id="gmsg">Press Start, then brake before the corner.</p>
+<div class="tip"><b>What you are learning:</b> braking and turning share one pool of <button class="w" data-k="grip">grip</button>. Too much speed in the corner gives <button class="w" data-k="understeer">understeer</button> and the car runs wide. More speed also adds <button class="w" data-k="downforce">downforce</button>, which adds grip. Brake first, then ease off as you turn in. The game is simplified.</div>
+</section>
+
+<section class="level">
+<span class="tag">Level 1</span>
+<h2>Wings push the car down</h2>
+<p>An airplane wing lifts a plane up. An F1 car has wings too, but they are built upside down. The <button class="w" data-k="front wing">front wing</button> and <button class="w" data-k="rear wing">rear wing</button> push air up and over, so the air pushes the car into the track. That push is called <button class="w" data-k="downforce">downforce</button>.</p>
+<p>The shaped <button class="w" data-k="floor">floor</button> under the car helps too. It uses <button class="w" data-k="ground effect">ground effect</button> to pull the car toward the road.</p>
+<div class="tip"><b>Cool part:</b> doubling your speed gives about 4 times the downforce. At high speed, downforce can be bigger than the weight of the car itself.</div>
+<div class="toy">
+<label for="sp">Drag the speed: <span id="spv" class="px">100 km/h</span></label>
+<input id="sp" type="range" min="50" max="350" step="10" value="100">
+<div class="meter"><i id="dm"></i></div>
+<div class="read" id="dr">Downforce: 1x</div>
+<p style="margin:10px 0 0;font-size:15px;color:var(--mut)">1x is the downforce at 100 km/h. The rule used is that downforce grows with speed squared.</p>
+</div>
+<p style="margin-top:14px">The catch: more wing gives more downforce but also more <button class="w" data-k="drag">drag</button>. Drag is air slowing you down. Teams choose wing settings to balance corners against straights.</p>
+</section>
+
+<section class="level">
+<span class="tag">Level 2</span>
+<h2>Tires do the real gripping</h2>
+<p>Wings press the car down, but only the tires touch the road. The four <button class="w" data-k="contact patch">contact patches</button> are each roughly the size of a hand. All steering, braking and accelerating happens there.</p>
+<p>In dry weather F1 uses <button class="w" data-k="slick">slick</button> tires with no tread pattern, so more rubber touches the road. They come in different <button class="w" data-k="compound">compounds</button>: softer ones give more <button class="w" data-k="grip">grip</button> but wear out faster. Harder ones last longer but grip less.</p>
+<p>Tires also need to be hot enough to work well. Teams warm them before the car leaves the garage.</p>
+<div class="tip"><b>Grip budget:</b> a tire has a limited amount of grip to share. Using it all for braking leaves little for turning. That is why drivers brake in a straight line first.</div>
+<div class="toy">
+<label for="gb">Share the grip: <span id="gbv" class="px">50% turning</span></label>
+<input id="gb" type="range" min="0" max="100" value="50">
+<div class="two"><div class="card"><b>Turning</b><div class="meter"><i id="gt" style="width:50%"></i></div></div><div class="card"><b>Braking</b><div class="meter"><i id="gr" style="width:50%"></i></div></div></div>
+<p style="margin:10px 0 0;font-size:15px;color:var(--mut)">A simple picture: one tire, one pool of grip. More of one means less of the other.</p>
+</div>
+</section>
+
+<section class="level">
+<span class="tag">Level 3</span>
+<h2>The wheel is a control panel</h2>
+<p>The steering wheel is small and packed with buttons and dials. The driver turns it only a little for most corners because the car reacts quickly. The driver also changes settings on the wheel while driving, such as <button class="w" data-k="brake bias">brake bias</button>, which sets how braking power is split between front and rear.</p>
+<p>The wheel is also how the driver feels the car. Small shakes and pulls in the wheel tell them what the front tires are doing.</p>
+<div class="two">
+<div class="card"><b>Understeer</b><br>The <button class="w" data-k="understeer">car turns less</button> than you asked. The front tires slide wide.</div>
+<div class="card"><b>Oversteer</b><br>The <button class="w" data-k="oversteer">rear swings out</button>. The back tires lose grip first.</div>
+</div>
+</section>
+
+<section class="level">
+<span class="tag">Level 4</span>
+<h2>Brake, turn, go</h2>
+<p>An F1 car slows from very high speed in just a few seconds. Its brake discs are made of <button class="w" data-k="carbon">carbon</button> and work at extreme heat. The rear brakes also work with the hybrid system, which recovers energy while slowing.</p>
+<p>Braking pushes weight onto the front tires. This is <button class="w" data-k="weight transfer">weight transfer</button>, and it gives the front more grip right when the driver turns in. Drivers then ease off the brake slowly as they steer. This is called <button class="w" data-k="trail braking">trail braking</button>.</p>
+<p>The driver aims for the <button class="w" data-k="apex">apex</button>, the point of the corner closest to the inside. After it, they get back on the throttle and use the whole track on the way out.</p>
+<div class="toy">
+<div class="px" style="font-size:11px;margin-bottom:12px">Corner steps. Tap one:</div>
+<div class="btns" id="steps">
+<button aria-pressed="false" data-s="Brake hard in a straight line. All the grip goes to slowing down.">1 Brake</button>
+<button aria-pressed="false" data-s="Ease off the brake while turning in. Weight is on the front tires, so they bite.">2 Turn in</button>
+<button aria-pressed="false" data-s="Reach the apex, the inside point of the corner. The car is at its slowest here.">3 Apex</button>
+<button aria-pressed="false" data-s="Squeeze the throttle and unwind the wheel. Use the whole track on the way out.">4 Exit</button>
+</div>
+<p id="sd" style="margin:14px 0 0;min-height:3.2em">Pick a step to see what the driver does.</p>
+</div>
+</section>
+
+<section class="hero">
+<h1 style="font-size:clamp(16px,5vw,26px)">You finished!</h1>
+<p>Wings press the car down, tires hold the road, the driver shares grip between braking and turning, and everything is timed around the corner.</p>
+</section>
+<footer>Simplified for learning. Real cars and rules change by season and team.</footer>
+</main>
+
+<div class="sheet" id="sh" role="dialog" aria-live="polite"><div class="in"><h3 class="px" id="sw"></h3><p id="sm"></p><button id="ok">Got it</button></div></div>
+
+<script>
+var D={
+"highlighted":"Marked in a different color. Words like this can be tapped to see their meaning.",
+"downforce":"Air pushing the car down onto the track. It presses the tires harder into the road, which gives more grip.",
+"front wing":"The wing at the very front of the car. It shapes the air for the whole car and pushes the front end down.",
+"rear wing":"The wing at the back of the car. It pushes the rear down and helps keep the back stable in corners.",
+"floor":"The flat shaped underside of the car. It is a big source of downforce.",
+"ground effect":"When the shape of the car's underside makes air move so the car is pulled toward the ground.",
+"drag":"Air resistance. It is the air pushing back against the car and slowing it down.",
+"contact patch":"The small area of each tire that is touching the road at any moment.",
+"slick":"A tire with no tread grooves. It gives the most grip on a dry track and is bad in the wet.",
+"compound":"The type of rubber mix in a tire. Softer compounds grip more but wear faster.",
+"grip":"How well the tires hold onto the road without sliding.",
+"brake bias":"How braking force is split between the front and rear brakes. Drivers can adjust it from the wheel.",
+"understeer":"When the car does not turn as much as you steer. The front tires slide and the car runs wide.",
+"oversteer":"When the back of the car slides out and the car turns more than you steer.",
+"carbon":"A very light, very strong material. F1 brake discs are made of a carbon material that handles huge heat.",
+"weight transfer":"The car's weight shifting around. Under braking, weight moves toward the front tires.",
+"trail braking":"Keeping some brake pressure on while starting to turn, then easing off slowly.",
+"apex":"The point in a corner closest to the inside edge. Drivers aim for it to get the smoothest, fastest line."
+};
+var seen={},btns=document.querySelectorAll('.w'),keys=Object.keys(D);
+document.getElementById('t').textContent=keys.length;
+var sh=document.getElementById('sh');
+btns.forEach(function(b){b.addEventListener('click',function(){
+var k=b.dataset.k;document.getElementById('sw').textContent=k;document.getElementById('sm').textContent=D[k];
+sh.classList.add('open');seen[k]=1;
+document.querySelectorAll('.w').forEach(function(x){if(seen[x.dataset.k])x.classList.add('done')});
+var c=Object.keys(seen).length;document.getElementById('n').textContent=c;document.getElementById('f').style.width=(c/keys.length*100)+'%';
+document.getElementById('ok').focus();
+})});
+document.getElementById('ok').onclick=function(){sh.classList.remove('open')};
+document.addEventListener('keydown',function(e){if(e.key==='Escape')sh.classList.remove('open')});
+var sp=document.getElementById('sp');
+function ds(){var v=+sp.value,r=Math.pow(v/100,2);
+document.getElementById('spv').textContent=v+' km/h';
+document.getElementById('dr').textContent='Downforce: '+(r<10?r.toFixed(1):Math.round(r))+'x';
+document.getElementById('dm').style.width=Math.min(100,r/12.25*100)+'%'}
+sp.oninput=ds;ds();
+var gb=document.getElementById('gb');
+gb.oninput=function(){var v=+gb.value;document.getElementById('gbv').textContent=v+'% turning';
+document.getElementById('gt').style.width=v+'%';document.getElementById('gr').style.width=(100-v)+'%'};
+var sb=document.querySelectorAll('#steps button');
+sb.forEach(function(b){b.onclick=function(){sb.forEach(function(x){x.setAttribute('aria-pressed','false')});
+b.setAttribute('aria-pressed','true');document.getElementById('sd').textContent=b.dataset.s}});
+(function(){
+var cv=document.getElementById('gc'),cx=cv.getContext('2d'),W=360,H=560;
+var C={x:210,y:230},R=100,HW=36,SX=110,EX=340,EY=130;
+var car,state='ready',ptr={},brk=0,key={l:0,r:0,b:0},best=null,last=0;
+var btn=document.getElementById('gstart'),msg=document.getElementById('gmsg');
+function dist(px,py){var d=1e9,dx=px-C.x,dy=py-C.y;
+if(py>=C.y)d=Math.abs(px-SX);
+if(dx<=0&&dy<=0)d=Math.min(d,Math.abs(Math.sqrt(dx*dx+dy*dy)-R));
+if(px>=C.x)d=Math.min(d,Math.abs(py-EY));return d}
+function reset(){car={x:SX,y:540,h:0,v:0,t:0,minDc:999,slid:0,off:0,use:0,flash:0}}
+function steer(){var s=key.r-key.l;for(var k in ptr)s+=ptr[k];return Math.max(-1,Math.min(1,s))}
+function update(dt){var c=car,G=70+0.0025*c.v*c.v;
+var b=(brk||key.b)?1:0,ab=b?0.7*G:0;
+var lat=Math.sqrt(Math.max(0,G*G-ab*ab));
+var w=steer()*1.5,need=Math.abs(w)*c.v,slide=false;
+if(need>lat){w=(w<0?-1:1)*lat/Math.max(c.v,1);slide=true}
+var dx=c.x-C.x,dy=c.y-C.y,inArc=dx<=0&&dy<=0;
+var off=dist(c.x,c.y)>HW;
+if(b){c.v=Math.max(0,c.v-ab*dt)}else if(!off){c.v=Math.min(240,c.v+70*dt)}
+if(off){c.v=Math.max(20,c.v*(1-1.8*dt));c.off+=dt}
+c.h+=w*dt;c.x+=Math.sin(c.h)*c.v*dt;c.y-=Math.cos(c.h)*c.v*dt;
+c.use=Math.min(1,Math.sqrt(ab*ab+Math.pow(Math.abs(w)*c.v,2))/G);
+if(slide&&inArc){c.slid+=dt;c.flash=0.4}else if(c.flash>0)c.flash-=dt;
+if(inArc){c.minDc=Math.min(c.minDc,Math.sqrt(dx*dx+dy*dy))}
+c.t+=dt;
+if(c.x>=EX&&Math.abs(c.y-EY)<HW+12){finish()}
+else if(c.x<-20||c.x>W+20||c.y<-20||c.y>H+40){finish(true)}}
+function finish(out){state='done';var c=car,t=c.t.toFixed(2),txt;
+if(out){txt='You left the map. Brake earlier and steer through the corner.'}
+else{var apex=c.minDc>=58&&c.minDc<=80;
+if(best===null||c.t<best)best=c.t;
+txt='Lap time '+t+' s. Best '+best.toFixed(2)+' s. '+(apex?'Apex clipped. ':'Apex missed. ');
+if(c.slid>0.15)txt+='You slid wide: too much speed for the grip. Brake earlier.';
+else if(c.off>0.1)txt+='You left the track for '+c.off.toFixed(1)+' s, which slows the car a lot.';
+else if(!apex)txt+='Aim near the inside edge in the middle of the corner.';
+else txt+='Clean lap! Try for a faster time.'}
+msg.textContent=txt;btn.textContent='Retry'}
+function go(){reset();state='run';last=performance.now();msg.textContent='Go! Brake before the corner.'}
+btn.onclick=go;
+cv.addEventListener('pointerdown',function(e){var r=cv.getBoundingClientRect();ptr[e.pointerId]=(e.clientX-r.left<r.width/2)?-1:1;e.preventDefault()});
+['pointerup','pointercancel','pointerleave'].forEach(function(n){cv.addEventListener(n,function(e){delete ptr[e.pointerId]})});
+var bb=document.getElementById('gbrake');
+bb.addEventListener('pointerdown',function(e){brk=1;e.preventDefault()});
+['pointerup','pointercancel','pointerleave'].forEach(function(n){bb.addEventListener(n,function(){brk=0})});
+function kk(e,v){var k=e.key;if(k==='ArrowLeft')key.l=v;else if(k==='ArrowRight')key.r=v;else if(k===' '||k==='ArrowDown')key.b=v;else return;if(state==='run')e.preventDefault()}
+document.addEventListener('keydown',function(e){kk(e,1)});document.addEventListener('keyup',function(e){kk(e,0)});
+function track(){cx.beginPath();cx.moveTo(SX,H);cx.lineTo(SX,C.y);cx.arc(C.x,C.y,R,Math.PI,1.5*Math.PI);cx.lineTo(W,EY)}
+function bar(y,label,f,col){cx.fillStyle='#fff';cx.font='bold 12px Nunito,sans-serif';cx.fillText(label,10,y);cx.fillStyle='#000';cx.fillRect(70,y-11,100,12);cx.fillStyle=col;cx.fillRect(70,y-11,100*f,12)}
+function draw(){cx.fillStyle='#14502e';cx.fillRect(0,0,W,H);
+cx.lineJoin='round';cx.lineWidth=HW*2+8;cx.strokeStyle='#eee';track();cx.stroke();
+cx.lineWidth=HW*2;cx.strokeStyle='#3a3580';track();cx.stroke();
+cx.lineWidth=2;cx.strokeStyle='#6a64c0';cx.setLineDash([10,12]);track();cx.stroke();cx.setLineDash([]);
+for(var i=0;i<12;i++){cx.fillStyle=i%2?'#000':'#fff';cx.fillRect(EX,EY-HW+i*6,6,6)}
+cx.fillStyle='#fff';cx.fillRect(SX-HW,520,HW*2,3);
+var a=1.25*Math.PI,ar=70;cx.fillStyle='#ffd23f';cx.beginPath();cx.arc(C.x+ar*Math.cos(a),C.y+ar*Math.sin(a),7,0,7);cx.fill();
+var c=car;cx.save();cx.translate(c.x,c.y);cx.rotate(c.h);
+cx.fillStyle='#000';cx.fillRect(-9,-10,4,7);cx.fillRect(5,-10,4,7);cx.fillRect(-9,6,4,7);cx.fillRect(5,6,4,7);
+cx.fillStyle='#ff3b4e';cx.fillRect(-4,-12,8,24);
+cx.fillStyle='#ffd23f';cx.fillRect(-8,-15,16,3);cx.fillRect(-7,11,14,3);cx.restore();
+bar(20,'Speed',c.v/240,'#37e6ff');bar(40,'Grip used',c.use,c.use>0.97?'#ff3b4e':'#5dff8a');
+if(c.flash>0){cx.fillStyle='#ff3b4e';cx.font='bold 20px Nunito,sans-serif';cx.textAlign='center';cx.fillText('Sliding wide!',W/2,300);cx.textAlign='left'}}
+function loop(now){if(state==='run'){update(Math.min(0.033,(now-last)/1000));last=now}draw();requestAnimationFrame(loop)}
+reset();requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
